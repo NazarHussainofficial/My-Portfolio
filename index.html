@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazar Hussain | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            400: '#94a3b8',
+                            300: '#cbd5e1',
+                            100: '#f1f5f9',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            950: '#083344',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .selection-glow::selection {
+            background-color: rgba(34, 211, 238, 0.2);
+            color: #22d3ee;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection-glow" x-data="{ mobileMenuOpen: false }">
+
+    <header class="fixed top-0 left-0 w-full backdrop-blur-xl bg-slate-900/75 z-50 px-6 md:px-12 py-3.5 border-b border-slate-800/80 transition-all duration-300 shadow-sm shadow-slate-950/20">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-mono text-xl tracking-widest font-extrabold bg-gradient-to-r from-cyan-400 to-cyan-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+                NH<span class="text-cyan-400">.</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 font-mono text-[13px] tracking-wide items-center">
+                <a href="#about" class="text-slate-400 hover:text-cyan-400 font-medium transition-all duration-200 group flex items-center gap-1.5">
+                    About
+                    <span class="block max-w-0 group-hover:max-w-full transition-all duration-500 h-0.5 bg-cyan-400"></span>
+                </a>
+                <a href="#projects" class="text-slate-400 hover:text-cyan-400 font-medium transition-all duration-200 group flex items-center gap-1.5">
+                    Projects
+                </a>
+                <a href="#contact" class="text-slate-400 hover:text-cyan-400 font-medium transition-all duration-200 group flex items-center gap-1.5">
+                    Contact
+                </a>
+                
+                <span class="h-4 w-[1px] bg-slate-800"></span>
+                
+                <a href="tel:03163356039" class="text-slate-400 hover:text-cyan-400 font-medium transition-colors duration-200 flex items-center gap-1.5 bg-slate-800/40 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/20 px-3 py-1.5 rounded-md">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span class="text-slate-300 hover:text-cyan-400 text-xs">03163356039</span>
+                </a>
+                
+                <a href="mailto:nazarkhan3356039@gmail.com" class="border border-cyan-400/70 text-cyan-400 font-medium px-4 py-1.5 rounded-md text-xs hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300 shadow-sm shadow-cyan-500/5">
+                    Hire Me
+                </a>
+            </nav>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-slate-400 hover:text-cyan-400 focus:outline-none p-1 rounded-md hover:bg-slate-800/50 transition-colors">
+                <i data-lucide="menu" x-show="!mobileMenuOpen" class="w-6 h-6"></i>
+                <i data-lucide="x" x-show="mobileMenuOpen" class="w-6 h-6" style="display: none;"></i>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-2"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-2"
+             class="md:hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-2xl border-b border-slate-800 px-6 py-6 space-y-5 font-mono text-center shadow-xl"
+             style="display: none;">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" @click="mobileMenuOpen = false" class="text-slate-300 hover:text-cyan-400 py-1.5 text-sm tracking-wide">About</a>
+                <a href="#projects" @click="mobileMenuOpen = false" class="text-slate-300 hover:text-cyan-400 py-1.5 text-sm tracking-wide">Projects</a>
+                <a href="#contact" @click="mobileMenuOpen = false" class="text-slate-300 hover:text-cyan-400 py-1.5 text-sm tracking-wide">Contact</a>
+            </div>
+            
+            <hr class="border-slate-800 max-w-[200px] mx-auto">
+            
+            <div class="space-y-3.5">
+                <a href="tel:03163356039" class="inline-flex items-center justify-center gap-2 text-slate-400 hover:text-cyan-400 bg-slate-800/50 border border-slate-800 px-4 py-2 rounded-md w-full max-w-[240px] text-xs">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-cyan-400"></i> 03163356039
+                </a>
+                <a href="mailto:nazarkhan3356039@gmail.com" class="block border border-cyan-400 text-cyan-400 px-4 py-2 rounded-md mx-auto max-w-[240px] text-xs font-semibold hover:bg-cyan-400/10 transition-colors">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="min-h-screen flex flex-col justify-center items-start px-6 md:px-12 max-w-5xl mx-auto pt-20">
+        <p class="text-cyan-400 font-mono mb-4 tracking-wide">Hi, my name is</p>
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-slate-100 mb-2 tracking-tight">
+            Nazar Hussain.
+        </h1>
+        <h2 class="text-3xl sm:text-5xl md:text-6xl font-bold text-slate-400 mb-6 tracking-tight">
+            I build dynamic full-stack applications.
+        </h2>
+        <p class="text-slate-400 max-w-xl text-base md:text-lg mb-10 leading-relaxed">
+            I am a Full Stack Developer specialized in building robust web portals, e-commerce engines, and clean front-end interfaces.
+        </p>
+        <div class="flex items-center space-x-4">
+            <a href="#projects" class="inline-flex items-center space-x-2 border border-cyan-400 text-cyan-400 px-6 py-3.5 rounded font-mono text-sm hover:bg-cyan-400/10 transition-all duration-300 group">
+                <span>View My Work</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <div class="hidden sm:flex space-x-4 text-slate-400 ml-6">
+                <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400 transition-colors"><i data-lucide="github" class="w-6 h-6"></i></a>
+                <a href="https://www.linkedin.com/in/nazarhussainofficial?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="hover:text-cyan-400 transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 max-w-4xl mx-auto px-6 md:px-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-200 mb-10 flex items-center">
+            About Me
+        </h2>
+        
+        <div class="grid md:grid-cols-3 gap-10 text-slate-400 leading-relaxed items-center">
+            <div class="md:col-span-2 space-y-4">
+                <p>
+                    Hello! My name is <strong>Nazar Hussain</strong> (S/O Liaqat Ali).
+                </p>
+                <p>
+                    My core skill set covers both responsive user-interface development and server-side processing architectures. I enjoy creating practical, localized web solutions that solve community and business challenges effectively.
+                </p>
+                <p>Here are the technologies I work with daily:</p>
+                
+                <ul class="grid grid-cols-2 gap-3 font-mono text-xs sm:text-sm text-slate-300 pt-2">
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> PHP (Server Side)</li>
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> JavaScript (ES6+)</li>
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> HTML5 / CSS3</li>
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> Bootstrap Framework</li>
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> MySQL Databases</li>
+                    <li class="flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 text-cyan-400 mr-1"></i> Tailwind CSS</li>
+                </ul>
+            </div>
+            
+            <div class="relative mx-auto md:mx-0 max-w-[240px] w-full aspect-square">
+                <div class="absolute inset-0 border-2 border-cyan-400 rounded-lg translate-x-3 translate-y-3"></div>
+                <div class="absolute inset-0 bg-slate-800 rounded-lg overflow-hidden border border-slate-700 shadow-xl">
+                    <img src="nazar.jpeg" alt="Nazar Hussain" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 max-w-5xl mx-auto px-6 md:px-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-200 mb-12 flex items-center">
+            Core Projects
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-lg hover:border-cyan-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded font-mono uppercase tracking-wider">Travel App</span>
+                        <div class="flex space-x-2 text-slate-400">
+                            <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors duration-300">Ai safar Website</h3>
+                    <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+                        An intelligent trip planner and logistics portal structured to optimize tour routing schedules and dynamic data metrics across a smooth interface ecosystem.
+                    </p>
+                </div>
+                <ul class="flex flex-wrap gap-2 font-mono text-[10px] text-cyan-400/90 mt-6">
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">PHP</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">JavaScript</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">Bootstrap</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-lg hover:border-cyan-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded font-mono uppercase tracking-wider">E-Commerce System</span>
+                        <div class="flex space-x-2 text-slate-400">
+                            <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors duration-300">Sabzi Mandi Web</h3>
+                    <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+                        A customized full-stack marketplace management application built to log, manage inventory tables, and structure real-time pricing for produce distribution.
+                    </p>
+                </div>
+                <ul class="flex flex-wrap gap-2 font-mono text-[10px] text-cyan-400/90 mt-6">
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">PHP Engine</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">MySQL</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">Bootstrap</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-lg hover:border-cyan-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-0.5 rounded font-mono uppercase tracking-wider">Web App</span>
+                        <div class="flex space-x-2 text-slate-400">
+                            <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors duration-300">Social Media Platform</h3>
+                    <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+                        An interactive application running real-time profile interactions, stateful content processing grids, secure login validations, and relationship maps.
+                    </p>
+                </div>
+                <ul class="flex flex-wrap gap-2 font-mono text-[10px] text-cyan-400/90 mt-6">
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">JavaScript</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">PHP Processing</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">SQL Backend</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-lg hover:border-cyan-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2.5 py-0.5 rounded font-mono uppercase tracking-wider">UI / Client Work</span>
+                        <div class="flex space-x-2 text-slate-400">
+                            <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400"><i data-lucide="github" class="w-4 h-4"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors duration-300">Business & Front-end Sites</h3>
+                    <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+                        A series of pixel-perfect commercial layouts and personalized portfolio grids built strictly targeting lightning-fast loading speeds and responsive mobile rendering.
+                    </p>
+                </div>
+                <ul class="flex flex-wrap gap-2 font-mono text-[10px] text-cyan-400/90 mt-6">
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">HTML5</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">CSS3 Styling</li>
+                    <li class="bg-cyan-950/40 px-2 py-0.5 rounded border border-cyan-900/50">Bootstrap Layouts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 max-w-3xl mx-auto px-6 md:px-12 text-center">
+        <h2 class="text-cyan-400 font-mono text-sm mb-3">What's Next?</h2>
+        <h3 class="text-3xl md:text-5xl font-bold text-slate-100 mb-4 tracking-tight">Get In Touch</h3>
+        <p class="text-slate-400 max-w-md mx-auto mb-10 text-sm md:text-base leading-relaxed">
+            I am open to freelancing, software agency roles, or custom full-stack backend development contracts. Drop a line!
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="mailto:nazarkhan3356039@gmail.com?subject=Portfolio%20Inquiry%20-%20Nazar%20Hussain" class="inline-flex items-center gap-2 border border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-mono px-6 py-3.5 rounded text-sm transition-colors duration-300">
+    <i data-lucide="mail" class="w-4 h-4"></i> Say Hello via Email
+</a>
+            <a href="tel:03163356039" class="inline-flex items-center gap-2 bg-cyan-500 text-slate-900 font-semibold hover:bg-cyan-400 font-mono px-6 py-3.5 rounded text-sm transition-colors duration-300">
+                <i data-lucide="phone" class="w-4 h-4"></i> Call: 03163356039
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center font-mono text-xs text-slate-500 border-t border-slate-800/60 max-w-6xl mx-auto px-6">
+        <div class="flex justify-center space-x-6 mb-4 text-slate-400 md:hidden">
+            <a href="https://github.com/NazarHussainofficial" target="_blank" class="hover:text-cyan-400"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="https://www.linkedin.com/in/nazarhussainofficial?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="hover:text-cyan-400"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="mailto:nazarkhan3356039@gmail.com" class="hover:text-cyan-400"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            <a href="tel:03163356039" class="hover:text-cyan-400"><i data-lucide="phone" class="w-5 h-5"></i></a>
+        </div>
+        <p>Designed & Built by Nazar Hussain &copy; 2026</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
